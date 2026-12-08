@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { parseSetCookie } from "cookie";
 import { checkSession } from "./lib/api/serverApi";
 
 const privateRoutes = ["/notes", "/profile"];
@@ -50,7 +51,14 @@ export async function proxy(request: NextRequest) {
   }
 
   refreshedCookies.forEach((cookie) => {
-    response.headers.append("Set-Cookie", cookie);
+    const parsedCookie = parseSetCookie(cookie);
+
+    if (parsedCookie?.value !== undefined) {
+      response.cookies.set({
+        ...parsedCookie,
+        value: parsedCookie.value,
+      });
+    }
   });
 
   return response;
