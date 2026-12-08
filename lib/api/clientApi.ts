@@ -4,7 +4,6 @@ import type { User } from "@/types/user";
 
 interface FetchNotesParams {
   page: number;
-  perPage: number;
   search?: string;
   tag?: NoteTag;
 }

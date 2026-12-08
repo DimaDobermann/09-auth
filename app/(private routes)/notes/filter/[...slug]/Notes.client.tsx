@@ -38,7 +38,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
     queryFn: () =>
       fetchNotes({
         page,
-        perPage: 12,
         search: debouncedSearch || undefined,
         tag,
       }),
